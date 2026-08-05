@@ -19,6 +19,8 @@ public class _05matrix {
     * */
     /**
      *【难点在于顺序的问题，这几步顺序不能变】
+     *【关键的点】
+     *      第一行 以及 第一列需要特殊考虑，用两个布尔变量标记第一行和第一列的情况；
      *【思路】 ①使用两个标记变量标记第一行和第一列是不是有0；
      *        ②使用第一行和第一列标记所有的元素对应的行列是不是有0.
      *    疑惑：为什么需要使用两个标记变量？？？
@@ -32,7 +34,7 @@ public class _05matrix {
      */
     public void setZeroes(int[][] matrix) {
         boolean firRow = false, firCol = false;
-        int m = matrix.length, n = matrix[0].length;
+        int m = matrix.length, n = matrix[0].length; /**用两个变量标记"第一行"以及“第一列”是不是有0*/
         /*step1：遍历第一行以及第一列，如果碰到0修改（第一行、第一列）对应的标志变量*/
         for (int i = 0; i < m; i++) {
             if (matrix[i][0] == 0) {
@@ -46,7 +48,7 @@ public class _05matrix {
                 break;
             }
         }
-        /*step2：遍历所有元素，如果matrix[i][j]为0，则将第一行以及第一列对应的元素置为0*/
+        /*step2：遍历所有元素（出了第一行 和 第一列），如果matrix[i][j]为0，则将第一行以及第一列对应的元素置为0*/
         /**思考：下面的i,j都从0或者都从1开始，为什么都是对的？？*/
         for (int i = 1; i < m; i++) {
             for (int j = 1; j < n; j++) {

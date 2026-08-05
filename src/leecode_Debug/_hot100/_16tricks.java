@@ -134,6 +134,7 @@ public class _16tricks {
      *【快慢指针（Floyd 判圈法）】把数组中的每一个数看作是链表的next指针。
      */
     public int findDuplicate(int[] nums) {
+        /**【难点】如何理解nums中的每一个数，是把每一个数理解为节点？还是把每一个数理解为路径？？*/
         int slow = 0,fast = 0;
         /*step1：类似于环形链表找环。区别————
         *   区别1：链表通过fast.next.next实现fast一次走两步；数组这里需要通过nums[nums[fast]]实现 fast 指针

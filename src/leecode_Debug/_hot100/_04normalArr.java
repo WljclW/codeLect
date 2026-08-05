@@ -65,6 +65,7 @@ public class _04normalArr {
                 res.add(cur);
             }
         }
+        /**把列表转换为数组，是“Collection”的一个方法！*/
         return res.toArray(new int[res.size()][]); /**err！！！：List转换为数组的方法。。错了多次*/
     }
 
@@ -142,7 +143,7 @@ public class _04normalArr {
             res[i] = res[i-1]*nums[i-1]; /**err：注意两个index都是i-1..*/
         }
 
-        int post = 1; //用于记录当前位置以后的数的连乘积是多少。比如但其概念研究i位置，post就是[i+1，nums.length-1]这些数的乘积值
+        int post = 1; //用于记录当前位置以后的数的连乘积是多少。比如现在正研究i(循环变量值为i)位置，post就是闭区间位置+1，nums.length-1]这些位置数的乘积值
         for (int i = nums.length-1; i >= 0; i--){ /**err：等于0的时候也需要计算。否则结果数组的第一个数是1*/
             res[i] *= post;
             post *= nums[i];

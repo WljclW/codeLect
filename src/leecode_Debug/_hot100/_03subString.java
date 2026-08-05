@@ -26,8 +26,8 @@ public class _03subString {
         LinkedList<Integer> queue = new LinkedList<>();
         /*step1：先将窗口的大小扩大为k，结束后生成res[0]的信息*/
         for (int i = 0; i < k; i++) {
-            //队列内要求单调减
-            while (!queue.isEmpty() && nums[i] >= nums[queue.peekLast()]) { /**等于的时候队尾也要出队，比如"2,4"（2,4位置的值都是7）则2位置的7永远不会成为窗口内的最大值了*/
+            //队列内要求严格单调减
+            while (!queue.isEmpty() && nums[i] >= nums[queue.peekLast()]) { /**等于的时候队尾也要出队，比如"2,4"（2,4位置的值都是7）则2位置的7永远不会成为窗口内的最大值了，因此2需要出队列*/
                 queue.pollLast();
             }
             queue.offerLast(i);
@@ -381,7 +381,7 @@ public class _03subString {
         for (int num:nums){
             //先更新前缀和，然后看前缀和pre-k的数量，有的话累加到res.（pre-k到当前位置的子数组和就是k）
             pre += num;
-            /**err：下面两行交换就错了！！
+            /**err：下面两行交换就错了！！!————即必须先更新res，然后才能将最新的前缀和放进map
              *      必须是 1.先更新res，然后 2.再将pre放进map，如果先把pre放进map会影响结果！！！
              *      比如：k=0的时候会出错，此时会出现pre-k=pre，如果先把pre放进去，就导致map.get(pre-k)的
              *  数值比正确的多了。——————比如：放进去之前get的结果是m，放进去之后再获取结果就是m+1了！！*/

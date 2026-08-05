@@ -41,7 +41,7 @@ public class _13tanXin {
     * */
     /**
      【推荐的写法】
-            1. while循环的写法见 canJump
+            1. while循环的写法见 canJump————【注】凡是用到while循环的时候，要注意在循环内部更新循环变量
             2. for循环的写法见 canJump_for_2
      */
     /**1. "能不能到最后一个下标"只是看能走的最远距离，用一个变量标识能到的最远距离

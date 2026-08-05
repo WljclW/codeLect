@@ -58,7 +58,7 @@ public class _11stack {
         for (int i=0;i<s.length();i++){
             char c = s.charAt(i);
             if (map.containsKey(c)){  //说明是右括号
-                /**验证栈顶是否匹配 直接弹出栈顶字符，使用pop()弹出并验证*/
+                /**验证栈顶是否匹配 直接弹出栈顶字符，需要使用pop()弹出并验证*/
                 if (stack.isEmpty()||stack.pop()!=map.get(c)) return false;
             }else{ //说明是左括号直接入栈
                 stack.push(c);

@@ -251,7 +251,7 @@ public class _07binarytree {
         cur.right = tmp;
     }
 
-    /*写法3:同时这个题并不需要严格的区分不同层的节点，只需要挨个研究不是null的节点，因此不需要每一层之前先记录queue的size*/
+    /*写法3:同时这个题并不需要严格的区分不同层的节点，只需要挨个研究不是null的节点，因此不需要每一层之前先记录queue的size————即不用严格区分开每一层*/
     public TreeNode invertTree_no_size(TreeNode root) {
         LinkedList<TreeNode> deque = new LinkedList<>();
         if (root==null) return root;

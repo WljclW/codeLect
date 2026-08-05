@@ -133,7 +133,7 @@ public class _00hard {
         ListNode dummy = new ListNode(-1, head);
         ListNode pre = dummy,end = dummy;
         while(end.next!=null){ /**end是已经完成反转部分的最后一个节点即A组前面一组的最后一个节点。“end.next!=null”是保证下一组A组还有节点*/
-            /*step1：先数k个节点，如果不够k个(end==null)，则结束循环，返回*/
+            /*step1：先数k个节点，如果不够k个(end==null表示这一组不够k个了)，则结束循环，返回*/
             for (int i=0;i<k&&end!=null;i++){ //经过这一轮循环，end会来到新的一组即A组的最后一个节点
                 end = end.next;
             }
@@ -148,6 +148,7 @@ public class _00hard {
             pre.next = reverse(pre); //reverse返回的是 这一组翻转 之后的开始节点。
             start.next = next; //这一组翻转完成后，start变成了这一组的最后一个节点。。因此将start.next赋值为next，其中next为下一组的第一个节点
             /*step4：pre和end更新，更新为这一组的最后一个节点。。和最开始的“pre = dummy,end = dummy”呼应，每一轮之后状态回归到开始的样子*/
+            /**【注】这个题需要重置这两个指针！！*/
             pre = start;
             end = start;
         }

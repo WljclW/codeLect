@@ -375,6 +375,7 @@ candidates 中的 同一个 数字可以 无限制重复被选取 。如果至�
             【注】由于这个题 pivot 就是从数组中选出来的，因此这个值必然存在，也即必然存在闭区间[m,n],
         使得这个区间内的所有元素等于pivot
      */
+    // 这个方法可以使用下面注释的方法partion1来代替
     private int[] partion_best(int[] nums, int left, int right, int pivot) {
         int cur = left;
         while (cur<=right){ /**注意：这里必须带等于*/
@@ -389,6 +390,23 @@ candidates 中的 同一个 数字可以 无限制重复被选取 。如果至�
         /**这里的返回值，正确的。这是关键，保证“闭区间[left,right] 内的元素都是等于flag的”*/
         return new int[]{left,right};
     }
+
+    /**下面的写法就是“颜色分类”题目的原模原样写法*/
+//    private int[] partion1(int[] nums, int left, int right, int pivot) {
+//        /**在方法执行期间改变了形参left、right的值。。。。但是这里的值仅仅是实参的拷贝，不是引
+//        用类型影响不到实参的值*/
+//        int cur = left;
+//        while (cur<=right){
+//            if (nums[cur]<pivot){
+//                swap11(nums,left++,cur++);
+//            } else if (nums[cur] == pivot) {
+//                cur++;
+//            }else {
+//                swap11(nums,cur,right--);
+//            }
+//        }
+//        return new int[]{left,right};
+//    }
 
     private void swap11(int[] nums, int l, int r) {
         int tmp = nums[l];

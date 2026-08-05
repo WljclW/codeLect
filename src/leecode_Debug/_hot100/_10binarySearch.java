@@ -13,6 +13,7 @@ public class _10binarySearch {
     请必须使用时间复杂度为 O(log n) 的算法。
     * */
     /**
+     * 【注意】寻找边界的问题需要带等于；寻找某个数存在不存在也需要带等于
      * 【题目的实质】查找某一个数应该插在排序数组的什么位置，本质：类似于查找某个数在数组中的左边界。
      * 用"5，7，7，8，8，10"来捋过程
      * 下面是关于闭区间的理解————
@@ -160,7 +161,7 @@ public class _10binarySearch {
      *     【补充说明】任何写法在“nums[mid]==target”的时候都必须移动边界为mid+1或者mid-1，不能将边界移动为mid，
      *          移动为mid会出现死循环，代码直观的展示就是报错“运行时间超过限制”。举个例子————
      *          如果求解右边界的代码写成下面的样子，就会出现“死循环”
-*                                     if (nums[mid]>target){
+                                      if (nums[mid]>target){
                                           right = mid-1;
                                       }else {
                                           left = mid;
@@ -341,6 +342,7 @@ public class _10binarySearch {
     你必须设计一个时间复杂度为 O(log n) 的算法解决此问题。
     * */
     /**
+     【建议的写法】 建议使用写法 search_3
      【关键总结】
             1. 这个题 mid 位置的数 和 那个边界判断 比较合理？？
                 答：都可以。原因如下：
@@ -395,7 +397,7 @@ public class _10binarySearch {
     /*写法1：不推荐（不要使用nums[0]，用nums[left]的通用性更好）*/
     public int search(int[] nums, int target) {
         int l = 0, r = nums.length - 1;
-        while (l <= r) {    /**闭区间搜索，这里应该必须带”等号“*/
+        while (l <= r) {    /**此题属于查找某个数存在不存在：因此需要闭区间搜索，这里应该必须带”等号“*/
             int mid = l + (r - l) / 2;
             if (nums[mid] == target) return mid;
             //step1：①nums[mid]与nums[0]判断，可以知道哪边是有序的；②看看target是不是在有序的一边。。详细解释见if内的的注释
@@ -626,6 +628,7 @@ public class _10binarySearch {
             if (nums[mid] > nums[right]) { /**err：这里最好使用nums[right]，不要使用nums[nums.length-1]，不具备普遍性，见154；同理不存在重复数带不带等于都可以*/
                 left = mid + 1;
             } else {
+                /**【注】这里是重点，不能使用“right = mid-1”*/
                 right = mid; /*此时mid位置的值可能就是最小值。并且是闭区间，因此right更新为mid而不是mid-1*/
             }
         }
@@ -696,7 +699,7 @@ public class _10binarySearch {
             * 况。并且将数组元素nums1[-1]视为Integer.MIN_VALUE；将数组元素nums1[nums1.length]
             * 的值视为Integer.MAX_VALUE。
             *     对于nums2[j-1]和nums2[j]元素的计算也是同样的道理！！*/
-            int nums1Left = (i - 1) < 0 ? Integer.MIN_VALUE : nums1[i - 1]; /**挡板在的位置i代表左边有i个元素，因此左边的元素是索引为“i-1”的元素*/
+            int nums1Left = (i - 1) < 0 ? Integer.MIN_VALUE : nums1[i - 1]; /**挡板在的位置i代表左边有i个元素，因此挡板左边的元素是索引为“i-1”的元素*/
             int nums1Right = (i == nums1.length) ? Integer.MAX_VALUE : nums1[i]; /**挡板右边的第一个元素是第i+1个元素，即索引为i的元素————nums1[i]*/
             int nums2Left = (j - 1) < 0 ? Integer.MIN_VALUE : nums2[j - 1];
             int nums2Right = (j == nums2.length) ? Integer.MAX_VALUE : nums2[j];

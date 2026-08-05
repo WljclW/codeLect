@@ -224,7 +224,7 @@ public class _08tulun {
             TrieNode node = root;
             for (char c:word.toCharArray()){
                 int index = c-'a';
-                if (node.children[index]==null){
+                if (node.children[index]==null){ /**可能报错“Cannot load from object array because "<local2>.children" is null”，是因为TrieNode对象的children没有初始化，需要在空参构造器或者声明变量的时候直接初始化*/
                     node.children[index] = new TrieNode();
                 }
                 node = node.children[index];

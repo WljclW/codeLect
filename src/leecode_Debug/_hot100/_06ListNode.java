@@ -2,6 +2,7 @@ package leecode_Debug._hot100;
 
 import leecode_Debug._hot100_NeedMore.NeedMore01;
 import leecode_Debug.top100.ListNode;
+import leecode_exer.hot100_template_0803;
 
 import java.util.HashMap;
 import java.util.PriorityQueue;
@@ -347,7 +348,7 @@ public class _06ListNode {
      *      这种写法下fast指针指向slow指针前面的第n+1个节点，因此当fast指针指向null
      *  的时候，slow指针指向要删除节点的前一个节点。举个例子：
      *      比如想删除倒数第二个节点，则fast指针指向null的时候，slow指针指向的是倒数
-     *  第3个节点————即后面时刻fast会指向slow节点 前面的第n+1个节点*/
+     *  第3个节点————这样只需要删除slow的下一个节点即可*/
     public ListNode removeNthFromEnd1(ListNode head, int n) {
         ListNode dummy = new ListNode(0, head);
         /**     官方解中，slow指针开始时指向了head节点的前一个；fast指针指向head节点！！
@@ -383,7 +384,7 @@ public class _06ListNode {
         ListNode dummy = new ListNode(-1,head);
         ListNode cur = dummy;
 
-        //while条件的含义：保证下一次还能搞到2个节点，如果不够两个了（即后面的不用研究了因为不够一组），说明不必要进行下一轮操作了
+        //while循环条件的含义：保证下一次还有2个节点能搞，如果不够两个了（即后面的不用研究了因为不够一组），说明不必要进行下一轮操作了
         while (cur.next != null && cur.next.next != null) {
             /**step1：每一轮开始前，用node1、node2分别记录原始链表的第一个节点node1、第二个节点node2。*/
             ListNode node1 = cur.next; //原始的第一个节点
@@ -396,7 +397,7 @@ public class _06ListNode {
             /**step3：每一轮结束后cur节点移动到这一组的最后一个节点————其实就相当于任何一轮循环开始前，cur节点的位置应该不变类似
              * 于状态一致（一定要处于前面已经完成交换的最后一个节点。比如：开始的时候cur指向head的前一个节点；每一轮结束后我们将
              * cur指向了node1，而node1节点就是这一轮研究结束时的最后一个节点）*/
-            cur = node1;
+            cur = cur.next.next;    //或者使用：cur=node1
         }
         return dummy.next;
     }
@@ -466,7 +467,8 @@ public class _06ListNode {
 
     /*138*/
     /**
-     * 【强烈建议】使用解法copyRandomList1，尤其是最后一步拆分链表的操作
+     * 【强烈建议】使用解法copyRandomList1，尤其是最后一步拆分链表的操作;
+     *      或者  使用解法copyRandomList_own，最后拼接的时候注意if判断
      * 【分解步骤】：
      *      1. 从头到尾遍历：给原始链表每一个节点后面添加一个与之val相等的新节点
      *      2. 从头到尾遍历：如果一个节点的random指针不是null，给它的下一个节点(即它的副本节点
@@ -591,6 +593,39 @@ public class _06ListNode {
         }
         cur.next = null; /**err：最后需要把原始链表的末尾置为null，否则会报错见方法前注释*/
         return res;
+    }
+
+    public Node copyRandomList_own(Node head) {
+        if (head==null) return null;
+        Node cur = head;
+        while (cur!=null){
+            Node newNode = new Node(cur.val);
+            newNode.next = head.next;
+            head.next = newNode;
+            cur = cur.next.next;
+        }
+
+        cur = head;
+        while (cur!=null){
+            if (cur.random!=null){
+                cur.next.random = cur.random.next;
+            }
+            cur = cur.next.next;
+        }
+
+        Node evenHead = head.next,even = evenHead;
+        cur = head;
+        while (cur!=null){
+            /**cur如果不是null，则cur.next是cur的副本节点也必然不是null。————因此cur的下一个节点可以直接拼接*/
+            cur.next = cur.next.next;
+            /**even如果不是null，even.next可能是null————因此even的下一个节点拼接时需要考虑一下"even.next"这个节点*/
+            if (even.next!=null){ /**这里的拼接是重点。。。。。。。*/
+                even.next = even.next.next;
+            }
+            cur = cur.next;
+            even = even.next;
+        }
+        return evenHead;
     }
 
 
@@ -789,11 +824,13 @@ public class _06ListNode {
      如果K很大，优先考虑优先级队列的方法！！
     */
     /*
-    【易错点】初始方法中需要进行判断："if (lists == null || lists.length == 0) return null;"，两个条件
+    【易错点】
+        1. 初始方法中需要进行判断："if (lists == null || lists.length == 0) return null;"，两个条件
          缺一不可。如果没有"lists.length == 0"，会出错：
             java.lang.ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0。
          如果没有这个前置校验，就需要在方法merge(ListNode[] lists, int l, int r)中添加：
             if(l<r) return null;
+        2. merge方法分治的过程中，左边那一半链表需要写成“[left，mid]”————即右边界需要写成mid！！
     * */
     public ListNode mergeKLists_01(ListNode[] lists) {
         if (lists == null || lists.length == 0) return null; /**err：注意这里if条件需要添加"lists.length == 0"*/
@@ -939,12 +976,22 @@ public class _06ListNode {
         public void put(int key, int value) {
             DouListNode node = map.get(key);
             if (node==null){
+                /**
+                 * 添加节点的话对应：
+                 *      ①创建节点；②放进map以及链表；③更新size
+                 * 对应的需要删除节点的时候
+                 *      ①从map以及链表删除节点；②更新size
+                 */
                 DouListNode newNode = new DouListNode(key,value);
                 map.put(key,newNode);
                 addNodeToHead(newNode);
                 size++;
                 if (size>this.capacity){
+                    /**
+                     * 注意：这里要和“添加新节点”的操作，形成完整的反向操作闭环
+                     */
                     removeRealTail();
+                    this.size--;
                 }
             }else {
                 node.value = value;
@@ -972,7 +1019,7 @@ public class _06ListNode {
             next.pre = pre;
         }
 
-        /**removeNode 方法也可以这么写*/
+        /**removeNode 方法也可以这么写，很简洁*/
 //        private void removeNode(DouListNode node) {
 //            node.pre.next = node.next;
 //            node.next.pre = node.pre;
@@ -987,7 +1034,7 @@ public class _06ListNode {
             newNode.pre = head;
         }
 
-        /**addNodeToHead 方法也能这么写*/
+        /**addNodeToHead 方法也能这么写，更简洁*/
 //        private void addToHead(DouListNode newNode) {
 //            newNode.next = head.next;
 //            head.next = newNode;

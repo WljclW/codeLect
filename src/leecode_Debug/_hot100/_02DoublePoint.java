@@ -235,7 +235,7 @@ public class _02DoublePoint {
         LinkedList<List<Integer>> res = new LinkedList<>();
         Arrays.sort(nums);
         for (int i=0;i< nums.length-2;i++){
-            /*step1：第一个指针就是i位置，需要跳过和前面元素相等的位置*/
+            /*step1：第一个指针就是i位置，需要跳过和前面元素相等的位置。。。否则初始的测试case结果会有重复的集合*/
             if(i>0&&nums[i]==nums[i-1]){ /**err：用if不用while，while里面使用continue就只是回到了外层循环*/
                 continue;
             }
