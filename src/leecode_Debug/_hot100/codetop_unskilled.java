@@ -349,10 +349,20 @@ candidates 中的 同一个 数字可以 无限制重复被选取 。如果至�
         * */
         int[] cur = partion_best(nums,left,right,pivot);
         /*step4：判断索引“index”出现在哪一部分，然后继续递归寻找*/
-        if (cur[0]>index){ //说明要查找的索引出现在“等于区域”的左边，因此去左边找
+        /**注意：
+         *    1. 下面是几个变量的解释
+         *      方法参数index：这个方法index表示要寻找的那个数应该是索引index的位置；
+         *      cur：cur[0]表示第一个等于pivot数的位置；cur[1]表示最后一个等于picot数的位置
+         *      ——————上述的信息都是索引，不是第几个的含义，因此不涉及+1以及-1操作
+         *    2. 去左右两边找的时候，不使用加减也是对的，比如下面的写法：
+         *              return findKthLargest_best(nums,left,cur[0],index);
+         *              return findKthLargest_best(nums,cur[1]+1,right,index);
+         *       原因：区间写不准确，无非就是多找了一块区域，但是不影响准确性！！！
+         * */
+        if (cur[0]>index){ //说明要查找的索引出现在“等于区域”的左边，因此去左边找————即[left,cur[0]-1].
             return findKthLargest_best(nums,left,cur[0]-1,index);
-        } else if (cur[1]<index) { //说明要查找的索引出现在“等于区域”的右边，因此需要去右边找
-            return findKthLargest_best(nums,cur[1]-1,right,index);
+        } else if (cur[1]<index) { //说明要查找的索引出现在“等于区域”的右边，因此需要去右边找————即[cur[1]+1,right]
+            return findKthLargest_best(nums,cur[1]+1,right,index);
         }else {
             return pivot;
         }

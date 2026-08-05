@@ -129,7 +129,7 @@ public class _02DoublePoint {
      *  height的元素值小的那一边，对应的那个边界也一定是小的（举个例子：如果height[left]<height[right]，则必有leftMax
      *  不大于 rightMax）
      *      盛最多水的容器 问题中：每一时刻求解以left、right明确作为桶的边界的容器能盛的水；并且移动height值较小的那一边的
-     *  指针。
+     *  指针——————只看当下，只用求以当下的left、right为边界能装多少水。
      *      因此可以看出这两个题中有一个相同点 以及 一个不同点：
      *          ①相同点：任何时刻，移动height值较小的那一个指针————比如height[left]<height[right],则下一步移动left，
      *  left++；否则的话就移动right，即right--。
@@ -258,6 +258,7 @@ public class _02DoublePoint {
                 }else {
                     res.add(new ArrayList<>(Arrays.asList(nums[i],nums[left],nums[right]))); /**err：使用这个添加list方便*/
 //                    res.add(Arrays.asList(nums[i],nums[left],nums[right])); // 上一行可以直接简化成这种写法！！！
+                    /**这里是while循环内部继续使用的while循环,因此需要把外层while的循环条件"left<right"强调一遍....*/
                     while (left<right && nums[left]==nums[++left]); /**【注意】其实保证left<right就能保证l和r都不越界*/
                     while (left<right && nums[right]==nums[--right]); /**并且这两的“++left”和“--right”必须放在后面。补充：如果放在前面就是先移动指针，再判断的时候就会发现永远是相等的*/
                 }

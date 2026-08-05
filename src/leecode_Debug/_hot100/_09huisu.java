@@ -318,9 +318,7 @@ candidates 中的 同一个 数字可以 无限制重复被选取 。如果至�
         /**err：下面的if逻辑必须有，否则会StackOverflow！！
             *这是这个题与其他题的区别所在，这个题每一个数可以反复被选择，因此必须要有终止逻辑！！
          */
-        if (target<0||index==candidates.length){
-            return;
-        }
+        if (target<0||index==candidates.length) return;
         for (int i=index;i<candidates.length;i++){
             target -= candidates[i];
             path.add(candidates[i]);
@@ -331,6 +329,9 @@ candidates 中的 同一个 数字可以 无限制重复被选取 。如果至�
              *          答：因为题中说了"每一个数可以无限次被选取！！！（即这一轮选了，下一轮也能继续选）"。也
              *     正因为下一次递归依然从i开始，因此必须要有"if(target<0) return;"这句逻辑，否则就会出现StackOverflow！！
              *     ————即这个题使用递归达到重复选择每一个数的目的！！
+             *     【注意】/追溯的时候依然是从当前索引i开始，因此可能无限循环。。。同时也意味着要做好前置判断提前返回，即——————
+             *                    if (index==candidates.length||target<0) return;
+             *
              【如果错写成“combinationSumTrace(candidates,i+1,target,path);”】第一个case，第二个case都会报错————
                              输入
                              candidates =
@@ -343,7 +344,7 @@ candidates 中的 同一个 数字可以 无限制重复被选取 。如果至�
                              [[2,2,3],[7]]
              * */
 //            combinationSumTrace(candidates,index,target,path);
-            combinationSumTrace(candidates,i,target,path); /**err(反复错)：递归时需要从i开始因为每一个数可以反复被选取，而不是i+1，更不是index*/
+            combinationSumTrace(candidates,i,target,path); /**err(反复错)：递归时需要从i开始因为每一个数可以反复被选取，而不是i+1，更不是index!!!!*/
             target += candidates[i];
             path.removeLast();
         }

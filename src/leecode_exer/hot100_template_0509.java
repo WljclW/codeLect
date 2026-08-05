@@ -110,60 +110,6 @@ public class hot100_template_0509 {
 
 
     /*
-    11. 盛最多水的容器
-给定一个长度为 n 的整数数组 height 。有 n 条垂线，第 i 条线的两个端点是 (i, 0) 和 (i, height[i]) 。
-
-找出其中的两条线，使得它们与 x 轴共同构成的容器可以容纳最多的水。
-
-返回容器可以储存的最大水量。
-     */
-    /**【记住一句话】计算以left、right为边界组成的桶能盛多少水就可以了*/
-    public int trap(int[] height) {
-        int left = 0,right = height.length-1;
-        int res = 0;
-        while (left<right){
-            if (height[left]<height[right]){
-                int cur = height[left]*(right-left);
-                res = Math.max(res,cur);
-                left++;
-            }else {
-                int cur = height[right]*(right-left);
-                res = Math.max(res,cur);
-                right--;
-            }
-        }
-        return res;
-    }
-
-    /*
-    15. 三数之和
-给你一个整数数组 nums ，判断是否存在三元组 [nums[i], nums[j], nums[k]] 满足 i != j、i != k 且 j != k ，同时还满足 nums[i] + nums[j] + nums[k] == 0 。请你返回所有和为 0 且不重复的三元组。
-
-注意：答案中不可以包含重复的三元组。
-     */
-    public List<List<Integer>> threeSum(int[] nums) {
-        LinkedList<List<Integer>> res = new LinkedList<>();
-        Arrays.sort(nums);
-        for (int i = 0; i < nums.length - 2; i++) {
-            if (i>0&&nums[i]==nums[i-1]) continue;
-            int left = i+1,right = nums.length-1;
-            while (left<right){
-                int curSum = nums[i]+nums[left]+nums[right];
-                if (curSum<0) left++;
-                else if (curSum>0) right--;
-                else{
-                    res.add(Arrays.asList(nums[i],nums[left],nums[right]));
-                    /**这里也是while循环内部继续使用的while循环,因此需要把外层while的循环条件"left<right"强调一遍*/
-                    while (left<right&&nums[left]==nums[++left]);
-                    while (left<right&&nums[right]==nums[--right]);
-                }
-            }
-        }
-
-        return res;
-    }
-
-    /*
     42. 接雨水
 给定 n 个非负整数表示每个宽度为 1 的柱子的高度图，计算按此排列的柱子，下雨之后能接多少雨水。
      */
@@ -802,7 +748,6 @@ class Node {
 
         Node res = head.next,even = res;
         cur = head;
-        /**这里的断开链表是难点*/
         while (cur!=null){
             cur.next = res.next;
             cur = cur.next;
@@ -1096,8 +1041,7 @@ void put(int key, int value) 如果关键字 key 已经存在，则变更其数�
         LinkedList<TreeNode> right = new LinkedList<>();
         left.offer(root.left);
         right.offer(root.right);
-        /**下面的写法只需要保证left或者right不是null就可以！！！
-         * 并且不管是不是null都直接入队列，因此在出队列的时候就需要判断节点是不是null，而不能无脑的通过“。val”取值了*/
+
         while (!left.isEmpty()){
             TreeNode leftNode = left.poll();
             TreeNode rightNode = right.poll();
@@ -1200,7 +1144,6 @@ void put(int key, int value) 如果关键字 key 已经存在，则变更其数�
                 root = root.left;
             }else {
                 TreeNode cur = stack.pop();
-                /**这里赋值的代码写的精髓！！！！！！*/
                 if (pre!=null&&pre>=cur.val) return false;
                 pre = cur.val;
                 root = cur.right;
@@ -1214,10 +1157,7 @@ void put(int key, int value) 如果关键字 key 已经存在，则变更其数�
     230. 二叉搜索树中第 K 小的元素
 给定一个二叉搜索树的根节点 root ，和一个整数 k ，请你设计一个算法查找其中第 k 小的元素（从 1 开始计数）。
      */
-    /**
-     * "第k小"就是从小到大排列的第k个！————对应中序遍历，即左子树——>当前节点——>右子树；
-     * “第k大”就是从大到小数的第k个————对应中序遍历的变种，即右子树——>当前节点——>左子树
-     * */
+
     public int kthSmallest(TreeNode root, int k) {
         Stack<TreeNode> stack = new Stack<>();
         while (!stack.isEmpty()||root!=null){
@@ -1266,31 +1206,6 @@ void put(int key, int value) 如果关键字 key 已经存在，则变更其数�
             if (cur.right!=null) stack.push(cur.right);
             if (cur.left!=null) stack.push(cur.left);
         }
-    }
-
-    /*
-    105. 从前序与中序遍历序列构造二叉树
-给定两个整数数组 preorder 和 inorder ，其中 preorder 是二叉树的先序遍历， inorder 是同一棵树的中序遍历，请构造二叉树并返回其根节点。
-     */
-    HashMap<Integer,Integer> inorderMap;
-    int preorderIndex;
-    public TreeNode buildTree(int[] preorder, int[] inorder) {
-        inorderMap = new HashMap<>();
-        for (int i = 0; i < inorder.length; i++) {
-            inorderMap.put(inorder[i],i);
-        }
-        return buildTree(preorder,inorder,0,inorder.length-1);
-    }
-
-    private TreeNode buildTree(int[] preorder, int[] inorder, int left, int right) {
-        /**TODO：是在等于的时候终止吗？？？*/
-        if (left==right) return new TreeNode(inorder[left]);
-        int rootVal = preorder[preorderIndex++];
-        int index = inorderMap.get(rootVal);
-        TreeNode root = new TreeNode(rootVal);
-        root.left = buildTree(preorder,inorder,left,index-1);
-        root.right = buildTree(preorder,inorder,index+1,right);
-        return root;
     }
 
 
@@ -1625,36 +1540,6 @@ boolean startsWith(String prefix) 如果之前已经插入的字符串 word 的�
 给出数字到字母的映射如下（与电话按键相同）。注意 1 不对应任何字母。
      */
 //    public List<String> letterCombinations(String digits) {}
-
-
-    /*
-    39. 组合总和
-给你一个 无重复元素 的整数数组 candidates 和一个目标整数 target ，找出 candidates 中可以使数字和为目标数 target 的 所有 不同组合 ，并以列表形式返回。你可以按 任意顺序 返回这些组合。
-
-candidates 中的 同一个 数字可以 无限制重复被选取 。如果至少一个数字的被选数量不同，则两种组合是不同的。
-
-对于给定的输入，保证和为 target 的不同组合数少于 150 个。
-     */
-    List<List<Integer>> resCombinationSum;
-    public List<List<Integer>> combinationSum(int[] candidates, int target) {
-        resCombinationSum = new LinkedList<>();
-        LinkedList<Integer> path = new LinkedList<>();
-        dfs3(candidates,target,path,0);
-        return resCombinationSum;
-    }
-
-    private void dfs3(int[] candidates, int target, LinkedList<Integer> path, int index) {
-        if (target==0) resCombinationSum.add(new LinkedList<>(path));
-        if (index==candidates.length||target<0) return;
-        for (int i = index; i < candidates.length; i++) {
-            path.add(candidates[index]);
-            /**追溯的时候依然是从当前索引index开始，因此可能无限循环。。。同时也意味着要做好前置判断提前返回，即——————
-             *      if (index==candidates.length||target<0) return;
-             * */
-            dfs3(candidates,target-candidates[index],path,index);
-            path.removeLast();
-        }
-    }
 
 
     /*
@@ -2082,59 +1967,6 @@ int getMin() 获取堆栈中的最小元素。
 
 
     /*
-    215. 数组中的第K个最大元素
-给定整数数组 nums 和整数 k，请返回数组中第 k 个最大的元素。
-
-请注意，你需要找的是数组排序后的第 k 个最大的元素，而不是第 k 个不同的元素。
-
-你必须设计并实现时间复杂度为 O(n) 的算法解决此问题。
-     */
-    public int findKthLargest(int[] nums, int k) {
-        return findKthLargest(nums,0,nums.length-1,nums.length-k);
-    }
-
-    private int findKthLargest(int[] nums, int left, int right, int index) {
-        if (left==right) return nums[left];
-        int pivotIndex = left+new Random().nextInt(0,right-left+1);
-        int pivot = nums[pivotIndex];
-        int[] cur = partion1(nums,left,right,pivot);
-        /**注意：下面是几个变量的解释
-         *      方法参数index：这个方法index表示要寻找的那个数应该是索引index的位置；
-         *      cur：cur[0]表示第一个等于pivot数的位置；cur[1]表示最后一个等于picot数的位置
-         *   ——————上述的信息都是索引，不是第几个的含义，因此不涉及+1以及-1操作
-         *
-         * */
-        if (cur[0]>index){
-            return findKthLargest(nums,left,cur[0],index);
-        } else if (cur[1]<index) {
-            return findKthLargest(nums,cur[1],right,index);
-        }else {
-            return pivot;
-        }
-    }
-
-    private int[] partion1(int[] nums, int left, int right, int pivot) {
-        int cur = left;
-        while (cur<=right){
-            if (nums[cur]<pivot){
-                swap4(nums,left++,cur++);
-            } else if (nums[cur] == pivot) {
-                cur++;
-            }else {
-                swap4(nums,cur,right--);
-            }
-        }
-        return new int[]{left,right};
-    }
-
-    private void swap4(int[] nums, int i, int j) {
-        int tmp  =nums[i];
-        nums[i] = nums[j];
-        nums[j] = tmp;
-    }
-
-
-    /*
     347. 前 K 个高频元素
 给你一个整数数组 nums 和一个整数 k ，请你返回其中出现频率前 k 高的元素。你可以按 任意顺序 返回答案。
      */
@@ -2244,12 +2076,6 @@ double findMedian() 返回到目前为止所有元素的中位数。与实际答
 0 <= j <= nums[i] 且
 i + j < n
 返回到达 n - 1 的最小跳跃次数。测试用例保证可以到达 n - 1。
-     */
-
-    /**
-     * 这个题最好使用for循环的写法
-     * @param nums
-     * @return
      */
     public int jump(int[] nums) {
         int cur =0;

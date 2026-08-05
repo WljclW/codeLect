@@ -335,13 +335,15 @@ public class _07binarytree {
         LinkedList<TreeNode> right = new LinkedList<>();
         left.push(root.left);
         right.push(root.right);
+        /**下面的写法只需要保证left或者right不是null就可以！！！
+         * 并且不管是不是null都直接入队列，因此在出队列的时候就需要判断节点是不是null，而不能无脑的通过“.val”取值了*/
         while (!left.isEmpty()){
             TreeNode leftCur = left.pop();
             TreeNode rightCur = right.pop();
             if (leftCur==null&&rightCur==null) continue;
             if (leftCur==null||rightCur==null) return false;
             if (leftCur.val!=rightCur.val) return false;
-
+            /**孩子节点会无脑入队列，因此队列中的节点完全可能是 null*/
             left.push(leftCur.left);
             right.push(rightCur.right);
             left.push(leftCur.right);
@@ -595,6 +597,8 @@ public class _07binarytree {
     /**
      *【说明】第k小就是从小到大排序的第k个；第k大就是从大到小排序的第k个。。。。
      *      体现再二叉搜索树的区别无非就是：先往哪个孩子节点走的问题
+     *    1. "第k小"就是从小到大排列的第k个！————对应中序遍历，即左子树——>当前节点——>右子树；
+     *    2. “第k大”就是从大到小数的第k个————对应中序遍历的变种，即右子树——>当前节点——>左子树
      *【思路】二叉树第k小的元素比较简单，就是中序遍历的第k个元素
      *【注意】官方的解法中，有一些更骚的解法
      */
@@ -725,12 +729,16 @@ public class _07binarytree {
     }
 
     private TreeNode buildTree(int[] preorder, int[] inorder, int l, int r) {
-        if (l>r) return null; /**err：这里只限制l<=r就可以，这个条件就包含了preOrderIndex不越界的情况*/
+        /**err：
+         *  1. 这里只限制l<=r就可以，这个条件就包含了preOrderIndex不越界的情况，因此循环条件应该是"r<l"，不能带等于号。
+         *  2. 注意这种写法的终止条件是“左边界>右边界”的时候，而不是等于的时候！！！从主函数过来的时候左边界l可能已经大于右
+         *  边界r了————举例：数组是空的时候，l=0且r=-1*/
+        if (l > r) return null;
         int curVal = preorder[preOrderIndex++];
         TreeNode root = new TreeNode(curVal);
         Integer inorderIndex = inorderMap.get(curVal);
-        root.left = buildTree(preorder,inorder,l,inorderIndex-1); /*使用inorder中左边的数据构建左子树，左边范围到inorderIndex-1位置*/
-        root.right = buildTree(preorder,inorder,inorderIndex+1,r); /*使用inorder中右边的数据构建右子树，右边是从inorderIndex+1开始*/
+        root.left = buildTree(preorder, inorder, l, inorderIndex - 1); /*使用inorder中左边的数据构建左子树，左边范围到inorderIndex-1位置*/
+        root.right = buildTree(preorder, inorder, inorderIndex + 1, r); /*使用inorder中右边的数据构建右子树，右边是从inorderIndex+1开始*/
         return root;
     }
 
