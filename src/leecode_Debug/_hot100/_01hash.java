@@ -38,6 +38,9 @@ public class _01hash {
      *       java.lang.ClassCastException: class java.util.HashMap$Values cannot be cast
      *  to class java.util.List (java.util.HashMap$Values and java.util.List are in module
      *  java.base of loader 'bootstrap')
+     *      解释：“map.values()”返回值类型是“Collection<V>”，这里的V就是“List<String>”！而返回值要
+     *  求是“List<List<String>>”，因此需要使用“new LinkedList<>”来转换“Collection<V>”————列表类型
+     *  的转换不能像基本数据类型一样强转，需要使用“new 的方式来创建一个新的”
      * */
     /*解法1：规规矩矩，字符串的字符排序。
         复杂度比较：O(nk log k)，其中 n 是字符串的个数，k 是每个字符串的长度。
@@ -99,7 +102,7 @@ public class _01hash {
             for (char c:str.toCharArray()){
                 flags[c-'a']++;
             }
-            //②：for循环，把 flags 数组中的每一个数添加到sb。（注：需要使用”#“分隔，否则会出错）
+            //②：for循环，把 flags 数组中的每一个数添加到sb。（注：需要使用”#“分隔，否则会出错。意思是#来分隔相邻字母出现的次数）
             StringBuilder sb = new StringBuilder();
             for(int i:flags){
                 /**疑问：和”sb.append(i).append("#")“ 的区别是什么？？

@@ -127,14 +127,15 @@ public class _02DoublePoint {
      *      接雨水问题中：两个边界（即left,right）相向而行，任何一个位置i接到的雨水高度，等于两个指针这一路走来遇到的最
      *  大值（即leftMax,rightMax）的最小值 与 height[i]的高度差；然后移动边界值小的那一边，但是注意这里有一个优化————
      *  height的元素值小的那一边，对应的那个边界也一定是小的（举个例子：如果height[left]<height[right]，则必有leftMax
-     *  不大于 rightMax）
+     *  不大于 rightMax————关于这个结论的证明可以用反证法）
      *      盛最多水的容器 问题中：每一时刻求解以left、right明确作为桶的边界的容器能盛的水；并且移动height值较小的那一边的
      *  指针——————只看当下，只用求以当下的left、right为边界能装多少水。
      *      因此可以看出这两个题中有一个相同点 以及 一个不同点：
      *          ①相同点：任何时刻，移动height值较小的那一个指针————比如height[left]<height[right],则下一步移动left，
      *  left++；否则的话就移动right，即right--。
      *          ②不同点：计算答案的机制不同——————盛最多水的容器中，计算当前位置答案的方法”int cur = (right-left)*Math.min(height[left],height[right]);“。
-     *  但是在接雨水问题中，更新答案的方法”res += (leftMax-height[left]);（其中的left可能是right）“
+     *  但是在接雨水问题中，更新答案的方法”res += (leftMax-height[left]);（其中的left可能是right）“。。。因此这个题只需要两个指针就可以，
+     *  不用再使用额外的变量来记录这一路走来的最大值！但是接雨水问题就需要记录
      */
     public int maxArea(int[] height) {
         int left = 0,right = height.length-1;

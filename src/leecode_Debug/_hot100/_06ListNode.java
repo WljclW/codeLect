@@ -186,7 +186,7 @@ public class _06ListNode {
         ListNode slow = findMiddle(head);
         /*step2：head2是后半部分反转后的头结点*/
         ListNode head2 = reverseIsPalindrome(slow);
-        /***/
+        /**【注意】反转后前半部分的链表节点数不少于后半部分的节点数，因此”循环条件必须使用head2,即while(head2!=null)“*/
         while(head2!=null){
             if (head2.val!= head.val){ //挨个比较值，不相等时直接返回false
                 return false;
@@ -296,12 +296,12 @@ public class _06ListNode {
     public ListNode addTwoNumbers(ListNode l1, ListNode l2) {
         ListNode res = new ListNode(-1),cur = res; /*需要将结果链表的指针复制一份。其中一个指针res不动代表返回值；一个指针cur移动指向当前位置*/
         int carry = 0;
-        while (l1 != null || l2 != null || carry != 0) { /**err：设置三个条件*/
+        while (l1 != null || l2 != null || carry != 0) { /**err：设置三个条件，需要注意满足一个即可！！*/
             int l1Val = (l1 == null) ? 0 : l1.val;
             int l2Val = (l2 == null) ? 0 : l2.val;
             int sum = l1Val + l2Val + carry; /*计算当前位置的总和值*/
-            carry = sum / 10; //记录进位信息
-            sum %= 10; //当前位置的数值
+            carry = sum / 10; // 更新进位信息
+            sum %= 10; // 计算位置的数值
             cur.next = new ListNode(sum); //给结果串 拼接数值为cur的节点
             cur = cur.next;
             l1 = (l1 == null) ? l1 : l1.next; /**🔺err：这里如果没有移动指针，会报错“超出内存限制”*/
@@ -315,14 +315,16 @@ public class _06ListNode {
     * 给你一个链表，删除链表的倒数第 n 个结点，并且返回链表的头结点。*/
     /**【🔺强烈建议使用官方解】即方法 removeNthFromEnd1 ~~~~~~~
      * 【解题关键&&官方解精髓】开始时slow指向虚拟头dummy节点；
-     *                       开始时fast指向head 并且 fast先走n步（注意slow和fast的开始位置不一样）
+     *                     开始时fast指向head 并且 fast先走n步（注意slow和fast的开始位置不一样）
      *                      （最后fast指向null的时候，slow正好指向倒数第n+1个节点）
      * 【步骤】 1. slow结点指向dummy节点，fast节点指向head节点；
      *         2. fast节点先走n步；
      *         3. slow走一步，fast走一步。。。知道fast指向null节点
      *         4. 删除slow的下一个节点————单链表的删除下一个节点，其实就是操作：slow.next=slow.next.next
-     * 【注】1. 这个题重要的是在删除的时候slow指针指向要删除节点的前一个节点。
-     *      2. 一开始，要让fast指针先走N步*/
+     * 【注】1. 这个题重要的是在删除的时候slow指针指向的其实是 ”要删除节点的前一个节点“。
+     *      2. 一开始，要让fast指针先走N步
+     *      3. 实际上，要实现”slow和fast之间有n个节点“，这样fast来到null的时候，slow来到倒数n+1个节点，删除
+     *  slow的下一个节点就可以了*/
     /*自己的解法*/
     public ListNode removeNthFromEnd(ListNode head, int n) {
         ListNode slow = head, fast = head;
@@ -648,27 +650,27 @@ public class _06ListNode {
     /*写法1：*/
     public ListNode sortList(ListNode head) {
         /*1.特殊情况的考虑————没有节点或者只有一个节点，此时不用排序*/
-        if (head==null||head.next==null) return head;
+        if (head == null || head.next == null) return head;
         /*2.找到中间节点的后一个节点（奇数得到中间，偶数得到中间的后一个）。
         但是其中有一个细节————在findMid中必须要先找到中间的第一个节点！
             原因：要把前一半链表的最后节点置为null，因为合并链表的时候，链表的结束标志是null*/
-        ListNode mid = findMid(head); /**排序链表中，找中间节点是重点，必须把前后两半链表断开连接*/
+        ListNode mid = findMid(head); /**排序链表中，找中间节点是重点，必须把前后两半链表断开连接~~~~*/
         /*3.分别排序左、右两半链表*/
         ListNode left = sortList(head);
         ListNode right = sortList(mid);
         /*4.合并左右排序后的两部分*/
-        return merge(left,right);
+        return merge(left, right);
     }
 
-    /*合并两个有序链表的原始代码，不动！！
+    /*”21. 合并两个有序链表“题目的原始代码，不动！！
     * 【注】出了while循环，记得拼接上不是null的部分，否则初始用例会出现如下的错误————
             输入
             head =
-            [4,2,1,3]
+                [4,2,1,3]
             输出
-            [1]
+                [1]
             预期结果
-            [1,2,3,4]
+                [1,2,3,4]
     */
     private ListNode merge(ListNode left, ListNode right) {
         ListNode dummy = new ListNode(-1),cur = dummy;
@@ -703,6 +705,7 @@ public class _06ListNode {
             fast = fast.next.next;
         }
         // 如果是偶数个节点，代码执行到这里slow会指向中间两个节点的第一个；奇数节点时指的就是中间节点
+        // res是记录”返回的值，也就是后面那个链表的头“，分奇偶情况来看————1. 奇数节点就返回中间节点的后一个节点；2. 偶数节点的话就返回中间的第二个节点。
         ListNode res = slow.next;
         slow.next = null; /**【说明】把前一半链表的最后节点指向null，其实最根本的原因在于结束排序的代码是“head==null||head.next==null”，我们是用null作为链表结束的标志*/
         return res;
@@ -719,6 +722,7 @@ public class _06ListNode {
      */
     public ListNode sortList_own(ListNode head) {
         if (head==null||head.next==null) return head;
+        // 这种写法最大的区别就是：这三步的处理操作放在主方法执行了
         ListNode midPrev = findMidPrev(head);
         ListNode tmp = midPrev.next;
         midPrev.next = null; /**err：必须在递归调用sortList_own之前把两半链表明确断开连接*/

@@ -6,6 +6,9 @@ package leecode_exer;
  * 10:21~11.22   11:31~11.36  12：11~12：50   14：12~16:06    5小时45分钟
  *
  * 16：50~17：37  17：20~17：40   14：12~15:35      15：57~16:35    2小时40分钟
+ *
+ *
+ * 283、438、76、41、146（removeNode方法写错了）、138（哪里错了？？）、148不熟、994（哪里错了？？）、
  */
 
 import leecode_Debug.top100.ListNode;
@@ -345,7 +348,7 @@ public class hot100_template_1229 {
             res[i] = res[i-1]*nums[i-1];
         }
 
-        int post = 0;
+        int post = 1;
         for (int i = nums.length-1; i >=0 ; i--) {
             res[i] *= post;
             post *= nums[i];

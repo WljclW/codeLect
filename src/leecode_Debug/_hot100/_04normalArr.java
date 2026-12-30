@@ -79,6 +79,12 @@ public class _04normalArr {
                     [-1]
                  k =
                     2
+        或者
+                 nums =
+                    [1]
+                 k =
+                    100000
+        像上面的这种，数组只有1个数，但是向右旋转的位置却远远大于m，直接提交会报错：java.lang.ArrayIndexOutOfBoundsException
      */
     /**【解题关键】等价于三次翻转：先整体翻转；再分别翻转左右两部分*/
     public void rotate(int[] nums, int k) {
@@ -143,10 +149,10 @@ public class _04normalArr {
             res[i] = res[i-1]*nums[i-1]; /**err：注意两个index都是i-1..*/
         }
 
-        int post = 1; //用于记录当前位置以后的数的连乘积是多少。比如现在正研究i(循环变量值为i)位置，post就是闭区间位置+1，nums.length-1]这些位置数的乘积值
+        int post = 1; //用于记录当前位置以后的数的连乘积是多少。比如现在正研究i(循环变量值为i)位置，post就是闭区间[i+1，nums.length-1]这些位置数的乘积值
         for (int i = nums.length-1; i >= 0; i--){ /**err：等于0的时候也需要计算。否则结果数组的第一个数是1*/
-            res[i] *= post;
-            post *= nums[i];
+            res[i] *= post;     // 先更新i位置的结果；
+            post *= nums[i];    // 再更新后面数字的连乘积，即post的值
         }
         return res;
     }

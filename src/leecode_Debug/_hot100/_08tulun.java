@@ -30,9 +30,8 @@ public class _08tulun {
 
     void dfs(char[][] grid,int i,int j,int m,int n){
         /**err：需要注意grid为'0'的时候也需要跳过。否则会“stackOverFlow”*/
-        if (i<0||i>=m||j<0||j>=n||grid[i][j]=='0')
-            return;
-        grid[i][j]='0';
+        if (i<0||i>=m||j<0||j>=n||grid[i][j]=='0')  return;
+        grid[i][j]='0';  // 注意：这里需要更改节点的值，不然不会死循环了，直接栈溢出
         dfs(grid,i-1,j,m,n);
         dfs(grid,i,j-1,m,n);
         dfs(grid,i+1,j,m,n);
@@ -182,6 +181,8 @@ public class _08tulun {
      答：每一次操作都是从根节点出发一步一步进行的，因此要保证整个树根是确定的，所以每一次
      方法执行之前要拷贝一份根节点，来使用拷贝后的指针node来执行操作。。。否则上一步操作完
      root节点就变了，因此就不对了
+     2. 理解一下和”官方解“写法的区别？看起来官方解没有生命内部类来创造节点类型！！
+
      【其他说明】
      ①每个节点存的是一个“分支数组 + 是否是单词结尾”；
      ②单词的路径就是从 root 一路走下去；

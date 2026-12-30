@@ -16,12 +16,15 @@ public class _00hard {
         ②如果height[left]<height[right]，则说明leftMax小，因此计算左边能接到的雨水，计算方式————
      leftMax-height[left]，并更新左指针；否则的话计算右边能接到的雨水————rightMax-height[right]，
      并更新右指针。。。当前位置的雨水需要累加到结果
+        【疑问】
+            1. 下面的方法中，“while (left<right)”中带等号也是OK的，为什么？？ 碰巧了，实际上这里不能
+     带等号，否则会导致相遇的位置多计算了一次。
      * */
     public int trap(int[] height) {
         int res = 0;
         int left = 0,right = height.length-1;
         int leftMax = 0,rightMax = 0;
-        while (left<right){
+        while (left<right){ /**【注意】不能带等号！！*/
             leftMax = Math.max(height[left],leftMax);
             rightMax = Math.max(height[right],rightMax);
             if (height[left]<height[right]){
